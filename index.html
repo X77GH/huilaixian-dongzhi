@@ -260,7 +260,7 @@
 </head>
 <body>
 
-<audio id="bgm" src="bgm.m4a" loop preload="auto" autoplay></audio>
+<audio id="bgm" src="bgm.m4a" loop preload="auto" autoplay playsinline webkit-playsinline></audio>
 <button class="music" id="musicBtn" aria-label="背景音乐开关" title="背景音乐 开/关">
   <svg viewBox="0 0 24 24"><path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg>
 </button>
@@ -733,38 +733,42 @@
   var audio = document.getElementById('bgm');
   var btn = document.getElementById('musicBtn');
   if(!audio || !btn) return;
-  var on = false;
   audio.volume = 0.42;
 
-  function start(){
+  function syncBtn(){
+    if(audio.paused) btn.classList.remove('playing');
+    else btn.classList.add('playing');
+  }
+  audio.addEventListener('play', syncBtn);
+  audio.addEventListener('pause', syncBtn);
+
+  function tryPlay(){
     var p = audio.play();
-    if(p && p.then){
-      p.then(function(){ on = true; btn.classList.add('playing'); })
-       .catch(function(){ on = false; btn.classList.remove('playing'); });
-    } else {
-      on = true; btn.classList.add('playing');
-    }
+    if(p && p.then) p.then(function(){ unlockMusic(); }).catch(function(){});
   }
-  function pause(){
-    audio.pause();
-    btn.classList.remove('playing');
-    on = false;
+  var unlockEvents = ['pointerdown','touchstart','click','keydown'];
+  function unlockMusic(){
+    unlockEvents.forEach(function(ev){ document.removeEventListener(ev, unlock); });
   }
-  btn.addEventListener('click', function(e){
-    e.stopPropagation();
-    if(audio.paused) start(); else pause();
+  function unlock(){
+    var p = audio.play();
+    if(p && p.then) p.then(function(){ unlockMusic(); }).catch(function(){});
+  }
+
+  /* 打开页面即自动播放；被浏览器拦截时，每次触摸/滑动/点击页面都重试，播放成功后解绑，无需点音乐按钮 */
+  tryPlay();
+  unlockEvents.forEach(function(ev){ document.addEventListener(ev, unlock, { passive: true }); });
+  audio.addEventListener('canplay', tryPlay);
+  audio.addEventListener('loadedmetadata', tryPlay);
+  window.addEventListener('load', tryPlay);
+  document.addEventListener('visibilitychange', function(){
+    if(!document.hidden) tryPlay();
   });
 
-  /* 进入页面即自动播放；若浏览器拦截，首次触摸/滑动/点击页面任意位置即继续，无需点音乐按钮 */
-  function unlock(){ if(audio.paused) start(); }
-  ['pointerdown','touchstart','click','keydown'].forEach(function(ev){
-    document.addEventListener(ev, unlock, { passive: true, once: true });
+  btn.addEventListener('click', function(e){
+    e.stopPropagation();
+    if(audio.paused) tryPlay(); else audio.pause();
   });
-  window.addEventListener('load', start);
-  document.addEventListener('visibilitychange', function(){
-    if(!document.hidden && audio.paused) start();
-  });
-  start();
 })();
 
 /* ========== 6. 金色光尘 ========== */
