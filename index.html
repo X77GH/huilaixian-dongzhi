@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>冬至 · 汇来鲜｜冬至大如年，人间小团圆</title>
+<meta name="description" content="冬至当天，汇来鲜现包水饺、现煮汤圆、清炖黑山羊羊排、雪花肥牛与猪肚鸡，下午场8折、晚市5折、蔬菜晚市4折。">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+  :root{
+    --ink:#1b1613;
+    --ink-soft:#4a3f37;
+    --cream:#faf5ea;
+    --cream-2:#f3ead9;
+    --night:#0a0f18;
+    --gold:#c09040;
+    --gold-l:#e6c489;
+    --red:#a8342a;
+    --red-l:#c9503f;
+    --line:rgba(27,22,19,.12);
+    --serif:"Noto Serif SC","Songti SC",STSong,"Source Han Serif SC",serif;
+    --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-weight:400;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+
+  /* ================= 首屏 ================= */
+  .hero{
+    position:relative;
+    min-height:min(100svh,860px);
+    display:flex;flex-direction:column;
+    justify-content:center;align-items:center;
+    text-align:center;
+    padding:88px 24px 64px;
+    color:#f8f1e3;
+    overflow:hidden;
+    isolation:isolate;
+  }
+  .hero-bg{
+    position:absolute;inset:-2%;
+    background-image:url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Adizb9xAOoNcHUxoETjcqvQYn8g");
+    background-size:cover;background-position:50% 46%;
+    filter:brightness(.42) saturate(.85) contrast(1.05);
+    transform:scale(1.02);
+    z-index:-3;
+  }
+  .hero-veil{
+    position:absolute;inset:0;z-index:-2;
+    background:
+      radial-gradient(58% 46% at 50% 42%, rgba(10,15,24,.12), rgba(6,10,16,.82) 76%),
+      linear-gradient(180deg, rgba(6,10,16,.72) 0%, rgba(6,10,16,.18) 34%, rgba(6,10,16,.72) 100%);
+  }
+  #snow{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.9}
+
+  .topbar{
+    position:absolute;top:0;left:0;right:0;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:20px 24px;
+    font-size:12px;letter-spacing:.16em;
+    color:rgba(248,241,227,.72);
+  }
+  .topbar .dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--gold-l);margin-right:7px;vertical-align:middle}
+
+  .seal{
+    width:62px;height:62px;
+    border:1.5px solid rgba(201,80,63,.85);
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:22px;
+    transform:rotate(-2deg);
+    color:#e8b3a7;
+    font-family:var(--serif);
+    font-size:13px;line-height:1.15;letter-spacing:.14em;
+    text-align:center;
+    background:rgba(168,52,42,.16);
+    backdrop-filter:blur(2px);
+  }
+  .hero-eyebrow{
+    font-size:12px;letter-spacing:.42em;color:var(--gold-l);
+    margin-bottom:14px;text-indent:.42em;
+  }
+  .hero-title{
+    font-family:var(--serif);
+    font-weight:900;
+    font-size:clamp(74px,22vw,148px);
+    line-height:.94;
+    letter-spacing:.1em;
+    text-indent:.1em;
+    text-shadow:0 6px 40px rgba(0,0,0,.55);
+    margin-bottom:20px;
+  }
+  .hero-sub{
+    font-family:var(--serif);
+    font-size:clamp(17px,4.4vw,24px);
+    font-weight:400;
+    letter-spacing:.22em;
+    text-indent:.22em;
+    color:#f3e6cf;
+    margin-bottom:26px;
+  }
+  .rule{
+    width:1px;height:44px;
+    background:linear-gradient(180deg,rgba(230,196,137,0),rgba(230,196,137,.85),rgba(230,196,137,0));
+    margin:0 auto 26px;
+  }
+  .hero-line{
+    font-size:15px;line-height:2.1;
+    color:rgba(248,241,227,.82);
+    letter-spacing:.08em;
+    margin-bottom:34px;
+  }
+  .hero-line b{font-weight:500;color:#fff;border-bottom:1px solid rgba(230,196,137,.55);padding-bottom:1px}
+  .cta{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:14px 30px;
+    border:1px solid rgba(230,196,137,.55);
+    border-radius:100px;
+    font-size:14px;letter-spacing:.16em;text-indent:.16em;
+    color:#f8f1e3;
+    background:rgba(230,196,137,.08);
+    backdrop-filter:blur(6px);
+    transition:.35s;
+  }
+  .cta:hover{background:rgba(230,196,137,.2);border-color:rgba(230,196,137,.9);transform:translateY(-2px)}
+  .cta svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.6}
+  .hero-foot{
+    position:absolute;left:0;right:0;bottom:26px;
+    font-size:12px;letter-spacing:.2em;color:rgba(248,241,227,.55);
+  }
+
+  /* ================= 通用区块 ================= */
+  section{position:relative}
+  .wrap{max-width:960px;margin:0 auto;padding:0 24px}
+  .sec{padding:88px 0}
+  .sec-head{margin-bottom:46px}
+  .sec-no{
+    font-family:var(--serif);font-size:12px;letter-spacing:.3em;
+    color:var(--gold);margin-bottom:12px;
+  }
+  .sec-title{
+    font-family:var(--serif);font-weight:700;
+    font-size:clamp(26px,6vw,38px);
+    letter-spacing:.1em;line-height:1.35;
+  }
+  .sec-desc{margin-top:14px;color:var(--ink-soft);font-size:14.5px;max-width:34em;letter-spacing:.02em}
+
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.3,1),transform .8s cubic-bezier(.2,.7,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ================= 冬至三样 ================= */
+  .three{background:var(--cream)}
+  .three-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .three-item{background:var(--cream);padding:34px 26px 30px;transition:background .4s}
+  .three-item:hover{background:#fffdf8}
+  .three-item .num{font-family:var(--serif);font-size:12px;color:var(--gold);letter-spacing:.2em}
+  .three-item h3{font-family:var(--serif);font-size:21px;font-weight:700;margin:12px 0 10px;letter-spacing:.06em}
+  .three-item p{font-size:13.5px;color:var(--ink-soft);line-height:1.9}
+
+  /* ================= 食单 ================= */
+  .menu{background:#fffdf8}
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  .card{
+    background:var(--cream);
+    border:1px solid rgba(27,22,19,.07);
+    display:flex;flex-direction:column;
+    overflow:hidden;
+    transition:transform .45s,box-shadow .45s;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -22px rgba(27,22,19,.45)}
+  .card-media{position:relative;aspect-ratio:4/3;overflow:hidden;background:#ddd}
+  .card-media img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.7,.3,1)}
+  .card:hover .card-media img{transform:scale(1.06)}
+  .tag{
+    position:absolute;top:12px;left:12px;
+    font-size:11px;letter-spacing:.18em;
+    padding:5px 11px;
+    background:rgba(10,15,24,.72);
+    color:#f2e6cf;
+    backdrop-filter:blur(4px);
+    border:1px solid rgba(230,196,137,.35);
+  }
+  .card-body{padding:22px 22px 24px;flex:1;display:flex;flex-direction:column}
+  .card-body h3{font-family:var(--serif);font-size:20px;font-weight:700;letter-spacing:.05em;margin-bottom:8px}
+  .card-body p{font-size:13.5px;color:var(--ink-soft);line-height:1.9;flex:1}
+  .card-meta{
+    margin-top:14px;padding-top:12px;border-top:1px dashed rgba(27,22,19,.14);
+    font-size:12px;color:#8a7a68;letter-spacing:.06em;display:flex;justify-content:space-between;gap:10px;
+  }
+  .card.wide{grid-column:span 2;flex-direction:row}
+  .card.wide .card-media{flex:0 0 46%;aspect-ratio:auto;height:auto}
+  .card.wide .card-body{padding:28px 30px;justify-content:center}
+
+  /* ================= 折扣 ================= */
+  .discount{background:var(--night);color:#f2e8d7;overflow:hidden}
+  .discount .sec-no{color:var(--gold-l)}
+  .discount .sec-desc{color:rgba(242,232,215,.66)}
+  .live{
+    display:inline-flex;align-items:center;gap:9px;
+    margin-top:20px;padding:8px 16px;
+    border:1px solid rgba(230,196,137,.3);
+    border-radius:100px;
+    font-size:12.5px;letter-spacing:.08em;
+    color:#f6e9ce;
+    background:rgba(230,196,137,.07);
+  }
+  .live .pulse{width:7px;height:7px;border-radius:50%;background:#e0503c;box-shadow:0 0 0 0 rgba(224,80,60,.7);animation:pulse 2s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(224,80,60,0)}100%{box-shadow:0 0 0 0 rgba(224,80,60,0)}}
+  .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+  .tier{
+    position:relative;
+    padding:30px 24px 28px;
+    border:1px solid rgba(242,232,215,.16);
+    background:linear-gradient(170deg,rgba(242,232,215,.06),rgba(242,232,215,.015));
+    transition:.5s;
+  }
+  .tier.active{
+    border-color:rgba(224,80,60,.75);
+    background:linear-gradient(170deg,rgba(224,80,60,.18),rgba(224,80,60,.04));
+    box-shadow:0 0 0 1px rgba(224,80,60,.25),0 24px 50px -30px rgba(224,80,60,.8);
+  }
+  .tier-time{font-size:12px;letter-spacing:.16em;color:rgba(242,232,215,.55)}
+  .tier-num{font-family:var(--serif);font-weight:900;font-size:clamp(40px,9vw,58px);line-height:1.1;margin:10px 0 4px;color:#fff}
+  .tier-num span{font-size:.36em;font-weight:600;letter-spacing:.06em;margin-left:4px}
+  .tier-name{font-family:var(--serif);font-size:16px;letter-spacing:.14em;color:#f6e9ce}
+  .tier-note{margin-top:14px;font-size:12.5px;color:rgba(242,232,215,.55);line-height:1.8}
+  .tier-flag{
+    position:absolute;top:-11px;right:14px;
+    font-size:10.5px;letter-spacing:.14em;
+    padding:3px 9px;background:var(--red-l);color:#fff;
+    opacity:0;transform:translateY(4px);transition:.4s;
+  }
+  .tier.active .tier-flag{opacity:1;transform:none}
+  .fine{margin-top:26px;font-size:12px;color:rgba(242,232,215,.42);letter-spacing:.05em;line-height:1.9}
+
+  /* ================= 数九 ================= */
+  .jiujiu{background:var(--cream-2)}
+  .jiujiu-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:44px;align-items:center}
+  .ring{position:relative;width:200px;height:200px;margin:0 auto}
+  .ring svg{transform:rotate(-90deg);width:100%;height:100%}
+  .ring-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .ring-c .d{font-family:var(--serif);font-size:46px;font-weight:900;line-height:1}
+  .ring-c .t{font-size:11.5px;letter-spacing:.22em;color:#7d6d5b;margin-top:8px}
+  .jiujiu h3{font-family:var(--serif);font-size:24px;font-weight:700;letter-spacing:.08em;margin-bottom:14px}
+  .jiujiu p{font-size:14px;color:var(--ink-soft);line-height:1.95;margin-bottom:16px}
+  .nine{display:flex;gap:6px;flex-wrap:wrap}
+  .nine i{width:9px;height:9px;border-radius:50%;border:1px solid rgba(160,130,90,.6);display:block}
+  .nine i.on{background:var(--gold);border-color:var(--gold)}
+
+  /* ================= 怎么买 ================= */
+  .how{background:#fffdf8}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+  .step{padding:26px 22px;border-left:2px solid rgba(192,144,64,.45);background:var(--cream)}
+  .step .n{font-family:var(--serif);font-size:12px;letter-spacing:.2em;color:var(--gold)}
+  .step h4{font-family:var(--serif);font-size:17px;font-weight:700;margin:10px 0 8px;letter-spacing:.05em}
+  .step p{font-size:13px;color:var(--ink-soft);line-height:1.9}
+
+  /* ================= 页脚 ================= */
+  footer{background:var(--night);color:rgba(242,232,215,.6);padding:56px 24px 44px;text-align:center}
+  .f-brand{font-family:var(--serif);font-size:19px;letter-spacing:.28em;color:#f2e8d7;text-indent:.28em;margin-bottom:14px}
+  .f-line{font-size:12.5px;letter-spacing:.1em;line-height:2}
+  .f-sep{width:36px;height:1px;background:rgba(230,196,137,.35);margin:22px auto}
+  .f-fine{font-size:11px;color:rgba(242,232,215,.3);letter-spacing:.06em;line-height:1.9}
+
+  /* ================= 音乐按钮 / 门店 ================= */
+  .music{
+    position:fixed;top:16px;right:16px;z-index:60;
+    width:42px;height:42px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;cursor:pointer;
+    border:1px solid rgba(230,196,137,.45);
+    background:rgba(10,15,24,.5);
+    backdrop-filter:blur(8px);
+    color:#f6e9ce;transition:.3s;
+  }
+  .music:hover{background:rgba(10,15,24,.8);border-color:rgba(230,196,137,.85)}
+  .music svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.6}
+  .music.playing svg{animation:breath 2.6s ease-in-out infinite}
+  @keyframes breath{0%,100%{opacity:.55;transform:scale(.94)}50%{opacity:1;transform:scale(1.06)}}
+
+  #dust{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+
+  .store{background:var(--cream)}
+  .store-card{
+    display:grid;grid-template-columns:1.4fr .75fr;gap:34px;align-items:center;
+    border:1px solid var(--line);background:#fffdf8;padding:34px;
+  }
+  .store h3{font-family:var(--serif);font-size:22px;letter-spacing:.08em;margin-bottom:18px}
+  .store dl{display:grid;grid-template-columns:auto 1fr;gap:11px 18px;font-size:14px;line-height:1.85}
+  .store dt{color:#9a8a76;letter-spacing:.1em;white-space:nowrap}
+  .store dd{color:var(--ink-soft)}
+  .qr{text-align:center}
+  .qr img{width:148px;height:148px;margin:0 auto 10px;border:6px solid #fff;box-shadow:0 12px 28px -18px rgba(0,0,0,.55);display:none}
+  .qr img.ready{display:block}
+  .qr .qr-ph{width:148px;height:148px;margin:0 auto 10px;border:1px dashed rgba(27,22,19,.2);
+    display:flex;align-items:center;justify-content:center;font-size:11.5px;color:#a3947f;letter-spacing:.1em}
+  .qr span{font-size:11.5px;letter-spacing:.14em;color:#8a7a68}
+
+  @media (max-width:720px){
+    .store-card{grid-template-columns:1fr;gap:24px;padding:24px}
+    .sec{padding:64px 0}
+    .wrap{padding:0 18px}
+    .three-grid{grid-template-columns:1fr;gap:1px}
+    .three-item{padding:24px 20px}
+    .cards{grid-template-columns:1fr;gap:16px}
+    .card.wide{grid-column:span 1;flex-direction:column}
+    .card.wide .card-media{flex:none;aspect-ratio:4/3}
+    .card.wide .card-body{padding:22px}
+    .tiers{grid-template-columns:1fr;gap:12px}
+    .tier{display:flex;align-items:center;gap:18px;padding:22px 20px}
+    .tier-body{flex:1}
+    .tier-num{margin:0;font-size:40px}
+    .tier-note{margin-top:6px}
+    .jiujiu-grid{grid-template-columns:1fr;gap:30px}
+    .steps{grid-template-columns:1fr}
+    .hero{padding-top:96px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<audio id="bgm" src="bgm.m4a" loop preload="auto"></audio>
+<button class="music" id="musicBtn" aria-label="背景音乐开关" title="背景音乐 开/关">
+  <svg viewBox="0 0 24 24"><path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg>
+</button>
+<canvas id="dust"></canvas>
+
+<!-- ================= 视图：首屏 ================= -->
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-veil"></div>
+  <canvas id="snow"></canvas>
+
+  <div class="topbar">
+    <span><span class="dot"></span>汇来鲜 · 综合生鲜</span>
+    <span>2026.12.21　冬至</span>
+  </div>
+
+  <div class="seal">汇来<br>鲜</div>
+  <div class="hero-eyebrow">二十四节气 · 冬至</div>
+  <h1 class="hero-title">冬至</h1>
+  <p class="hero-sub">冬至大如年，人间小团圆</p>
+  <div class="rule"></div>
+  <p class="hero-line">一年里夜最长的一天，<br>锅里总得有点<b>热的</b>。</p>
+  <a class="cta" href="#discount">看今日折扣
+    <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+  </a>
+
+  <div class="hero-foot">今日现包 · 现煮 · 售完即止</div>
+</header>
+
+<main>
+
+<!-- ================= 视图：冬至三样 ================= -->
+<section class="three sec">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-no">一 · 冬至三样</div>
+      <h2 class="sec-title">北方吃饺子，南方吃汤圆<br>广东人，还要一锅羊肉汤</h2>
+      <p class="sec-desc">老话说“冬至大如年”。这一天的吃食不只是讲究，是给忙了一整年的人，留一口热的、团圆的。</p>
+    </div>
+    <div class="three-grid reveal">
+      <div class="three-item">
+        <div class="num">壹</div>
+        <h3>饺子 · 交子之时</h3>
+        <p>冬至是阴阳交替的“交子之时”，吃饺子取个好意头。皮要薄，馅要鲜，现包现煮，热气才够足。</p>
+      </div>
+      <div class="three-item">
+        <div class="num">贰</div>
+        <h3>汤圆 · 团团圆圆</h3>
+        <p>南方人家冬至吃汤圆，一颗一颗圆滚滚，芝麻香混着桂花，甜汤下肚，一夜不冷。</p>
+      </div>
+      <div class="three-item">
+        <div class="num">叁</div>
+        <h3>羊肉 · 冬至进补</h3>
+        <p>“冬至进补，开春打虎”。清炖一锅羊汤，加白萝卜、姜片、几颗红枣，暖到骨头里。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 视图：今日食单 ================= -->
+<section class="menu sec" id="menu">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-no">二 · 今日食单</div>
+      <h2 class="sec-title">锅里有的，今天都有</h2>
+      <p class="sec-desc">都是耐放、好做、上桌就热闹的几样。全部称重现切，卖完就没有了。</p>
+    </div>
+
+    <div class="cards">
+      <article class="card reveal">
+        <div class="card-media">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GlQxb0AZHoqni6xj1IzczCEsnre" alt="手工水饺" loading="lazy">
+          <span class="tag">现包</span>
+        </div>
+        <div class="card-body">
+          <h3>手工水饺</h3>
+          <p>猪肉白菜、韭菜鲜肉、玉米鲜肉三种馅，当天现包。水开下锅，浮起来点两次凉水就熟。</p>
+          <div class="card-meta"><span>猪肉白菜 / 韭菜鲜肉 / 玉米鲜肉</span></div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-media">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/J9JRbBMceoY1wIxzMKmcz9EVnRd" alt="黑芝麻汤圆" loading="lazy">
+          <span class="tag">现煮</span>
+        </div>
+        <div class="card-body">
+          <h3>黑芝麻汤圆</h3>
+          <p>黑芝麻猪油馅，一口爆浆。撒一撮干桂花，甜而不腻，小孩子最认这一碗。</p>
+          <div class="card-meta"><span>黑芝麻 / 花生 两种馅</span></div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-media">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NA6BbzwVRobieQxaPpocJW2nn1d" alt="猪肚鸡" loading="lazy">
+          <span class="tag">暖锅</span>
+        </div>
+        <div class="card-body">
+          <h3>猪肚鸡</h3>
+          <p>奶白浓汤，猪肚爽脆、鸡肉滑嫩，白胡椒提味。回家加热十分钟，就是一桌人的暖身汤。</p>
+          <div class="card-meta"><span>预制暖锅 · 加热即食</span></div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-media">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WUsqbnPPsoWmEvxgpI9cGVDQnTh" alt="雪花肥牛" loading="lazy">
+          <span class="tag">涮锅</span>
+        </div>
+        <div class="card-body">
+          <h3>雪花肥牛</h3>
+          <p>红白纹理分明，切得薄。清汤锅里三秒变色，蘸点沙茶或酱油，比外面火锅店实在。</p>
+          <div class="card-meta"><span>现切薄片 · 称重</span></div>
+        </div>
+      </article>
+
+      <article class="card wide reveal">
+        <div class="card-media">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/V1QKbBIHmoxkoSxHjUHcbvRvnwc" alt="时令蔬菜" loading="lazy">
+          <span class="tag">时令</span>
+        </div>
+        <div class="card-body">
+          <h3>汤里最清甜的那一把</h3>
+          <p>连州迟菜心，霜打过后最甜，滚汤三十秒就软；水果玉米掰段丢进羊汤，汤味立刻鲜一层。节前的菜，当天到、当天卖。</p>
+          <div class="card-meta"><span>连州迟菜心 · 水果玉米 · 白萝卜</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 视图：分时折扣 ================= -->
+<section class="discount sec" id="discount">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-no">三 · 分时折扣</div>
+      <h2 class="sec-title">越晚越划算，卖完就收摊</h2>
+      <p class="sec-desc">当天的鲜货当天清。下午场、晚市两档价，蔬菜晚市再低一档。</p>
+      <div class="live"><span class="pulse"></span><span id="liveText">正在计算当前时段…</span></div>
+    </div>
+
+    <div class="tiers reveal">
+      <div class="tier" id="tier-afternoon">
+        <span class="tier-flag">进行中</span>
+        <div class="tier-body">
+          <div class="tier-time">下午场 · 14:00 起</div>
+          <div class="tier-num">8<span>折</span></div>
+          <div class="tier-name">全场鲜货</div>
+          <div class="tier-note">肉品、水产、熟食同享</div>
+        </div>
+      </div>
+      <div class="tier" id="tier-night">
+        <span class="tier-flag">进行中</span>
+        <div class="tier-body">
+          <div class="tier-time">晚市 · 18:30 起</div>
+          <div class="tier-num">5<span>折</span></div>
+          <div class="tier-name">全场清货</div>
+          <div class="tier-note">当日余货，先到先挑</div>
+        </div>
+      </div>
+      <div class="tier" id="tier-veg">
+        <span class="tier-flag">进行中</span>
+        <div class="tier-body">
+          <div class="tier-time">蔬菜晚市 · 18:30 起</div>
+          <div class="tier-num">4<span>折</span></div>
+          <div class="tier-name">蔬菜专区</div>
+          <div class="tier-note">叶菜、瓜果、配菜同享</div>
+        </div>
+      </div>
+    </div>
+
+    <p class="fine">＊ 折扣不与其他优惠同享；节日礼盒、整只禽类等特殊品项按当日挂牌为准；售完即止，早来挑得更齐。</p>
+  </div>
+</section>
+
+<!-- ================= 视图：数九 ================= -->
+<section class="jiujiu sec">
+  <div class="wrap">
+    <div class="jiujiu-grid">
+      <div class="ring reveal">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <circle cx="100" cy="100" r="86" fill="none" stroke="rgba(160,130,90,.22)" stroke-width="1.5"/>
+          <circle id="ringBar" cx="100" cy="100" r="86" fill="none" stroke="#c09040" stroke-width="3"
+                  stroke-linecap="round" stroke-dasharray="540.4" stroke-dashoffset="540.4"/>
+        </svg>
+        <div class="ring-c">
+          <div class="d" id="jiuDay">1</div>
+          <div class="t">数九 · 第几天</div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="sec-no">四 · 冬至一阳生</div>
+        <h3>从今天起，数九九八十一天</h3>
+        <p>冬至是数九的头一天。“一九二九不出手，三九四九冰上走”——最难熬的冷还在后头，但也从今天起，日头一天比一天长了。</p>
+        <p>数完八十一天，就是“九九加一九，耕牛遍地走”，春天到了。</p>
+        <div class="nine" id="nineDots"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 视图：怎么买 ================= -->
+<section class="how sec">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-no">五 · 怎么买</div>
+      <h2 class="sec-title">到店、接龙、预留，都行</h2>
+    </div>
+    <div class="steps reveal">
+      <div class="step">
+        <div class="n">01</div>
+        <h4>到店自提</h4>
+        <p>现场看货、现场称重。水饺汤圆可代煮，装盒带走还热着。</p>
+      </div>
+      <div class="step">
+        <div class="n">02</div>
+        <h4>群内接龙</h4>
+        <p>群里接龙写上要的品名和份量，到点来取，不用排队等切。</p>
+      </div>
+      <div class="step">
+        <div class="n">03</div>
+        <h4>提前预留</h4>
+        <p>整扇羊排、整只猪肚鸡提前说一声，当天给你留好，晚市不参与折扣。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= 视图：门店信息 ================= -->
+<section class="store sec" id="store">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-no">六 · 门店信息</div>
+      <h2 class="sec-title">到店取，或者群里喊一声</h2>
+      <p class="sec-desc">冬至当天货走得快，整扇羊排、猪肚鸡、现包水饺建议提前留。</p>
+    </div>
+    <div class="store-card reveal">
+      <div>
+        <h3>汇来鲜 · 综合生鲜</h3>
+        <dl>
+          <dt>门　店</dt><dd>佛山 · 汇来鲜综合生鲜（群内发定位，导航直达）</dd>
+          <dt>预　订</dt><dd>门店微信群 @老板，整扇羊排、猪肚鸡、现包水饺可预留</dd>
+          <dt>营　业</dt><dd>每日营业 · 售完即止（晚市 5 折清货）</dd>
+          <dt>配　送</dt><dd>附近可免费送货上门，群内接龙下单</dd>
+        </dl>
+      </div>
+      <div class="qr">
+        <div class="qr-ph" id="qrPh">二维码</div>
+        <img id="qrImg" src="qr.png" alt="扫码打开汇来鲜冬至页面">
+        <span>扫码打开本页 · 转发给邻居</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="f-brand">汇 来 鲜</div>
+  <div class="f-line">综合生鲜 · 猪牛羊禽 · 时令蔬果 · 粉面快餐</div>
+  <div class="f-sep"></div>
+  <div class="f-line">每日营业 · 售完即止<br>门店自提 · 群内接龙 · 电话预留</div>
+  <div class="f-sep"></div>
+  <div class="f-fine">今日 2026 年 12 月 21 日 · 冬至<br>图片为食材示意，实际以门店当日货品为准</div>
+</footer>
+
+<script>
+/* ========== 1. 首屏落雪 ========== */
+(function(){
+  var canvas = document.getElementById('snow');
+  if(!canvas) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ctx = canvas.getContext('2d');
+  var flakes = [], W = 0, H = 0, raf = null;
+
+  function resize(){
+    var host = canvas.parentElement;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = host.clientWidth; H = host.clientHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var count = Math.min(90, Math.round(W / 12));
+    flakes = [];
+    for(var i = 0; i < count; i++){
+      flakes.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: Math.random() * 1.9 + 0.6,
+        vy: Math.random() * 0.5 + 0.18,
+        vx: (Math.random() - 0.5) * 0.28,
+        a: Math.random() * 0.5 + 0.18,
+        p: Math.random() * Math.PI * 2
+      });
+    }
+  }
+
+  function draw(){
+    ctx.clearRect(0, 0, W, H);
+    for(var i = 0; i < flakes.length; i++){
+      var f = flakes[i];
+      f.p += 0.008;
+      f.y += f.vy;
+      f.x += f.vx + Math.sin(f.p) * 0.32;
+      if(f.y > H + 4){ f.y = -6; f.x = Math.random() * W; }
+      if(f.x > W + 4) f.x = -4;
+      if(f.x < -4) f.x = W + 4;
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255,250,240,' + f.a + ')';
+      ctx.fill();
+    }
+    raf = requestAnimationFrame(draw);
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+  if(reduce){ draw(); cancelAnimationFrame(raf); }
+  else { draw(); }
+  document.addEventListener('visibilitychange', function(){
+    if(document.hidden){ cancelAnimationFrame(raf); }
+    else { cancelAnimationFrame(raf); draw(); }
+  });
+})();
+
+/* ========== 2. 滚动渐显 ========== */
+(function(){
+  var els = document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){
+    els.forEach(function(el){ el.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(function(el){ io.observe(el); });
+})();
+
+/* ========== 3. 分时折扣（实时高亮） ========== */
+(function(){
+  /* 时段如需调整，只改这里 */
+  var CFG = { afternoonStart: 14, nightStart: 18.5, vegNightStart: 18.5 };
+
+  var txt = document.getElementById('liveText');
+  var tAfter = document.getElementById('tier-afternoon');
+  var tNight = document.getElementById('tier-night');
+  var tVeg   = document.getElementById('tier-veg');
+
+  function hh(v){
+    var h = Math.floor(v), m = Math.round((v - h) * 60);
+    return (h < 10 ? '0' + h : h) + ':' + (m < 10 ? '0' + m : m);
+  }
+
+  function update(){
+    var now = new Date();
+    var cur = now.getHours() + now.getMinutes() / 60;
+
+    tAfter.classList.remove('active');
+    tNight.classList.remove('active');
+    tVeg.classList.remove('active');
+
+    if(cur < CFG.afternoonStart){
+      txt.textContent = '现在还没有开折扣 · 下午场 ' + hh(CFG.afternoonStart) + ' 开始 8 折';
+      return;
+    }
+    if(cur < CFG.nightStart){
+      tAfter.classList.add('active');
+      var left = CFG.nightStart - cur;
+      txt.textContent = '现在 · 下午场 8 折　距晚市 5 折还有 ' +
+        Math.floor(left) + ' 小时 ' + Math.round((left % 1) * 60) + ' 分';
+      return;
+    }
+    tNight.classList.add('active');
+    tVeg.classList.add('active');
+    txt.textContent = '现在 · 晚市 5 折，蔬菜专区 4 折　售完即止';
+  }
+
+  update();
+  setInterval(update, 30000);
+})();
+
+/* ========== 4. 数九进度 ========== */
+(function(){
+  var DONGZHI = new Date(2026, 11, 21); // 2026-12-21 冬至
+  var day = Math.floor((Date.now() - DONGZHI.getTime()) / 86400000) + 1;
+  day = Math.max(1, Math.min(81, day));
+
+  var el = document.getElementById('jiuDay');
+  if(el) el.textContent = day;
+
+  var bar = document.getElementById('ringBar');
+  if(bar){
+    var C = 2 * Math.PI * 86;
+    bar.style.strokeDasharray = C;
+    bar.style.strokeDashoffset = C * (1 - day / 81);
+  }
+
+  var box = document.getElementById('nineDots');
+  if(box){
+    for(var i = 1; i <= 81; i++){
+      var d = document.createElement('i');
+      if(i <= day) d.className = 'on';
+      box.appendChild(d);
+    }
+  }
+})();
+
+/* ========== 5. 背景音乐 ========== */
+(function(){
+  var audio = document.getElementById('bgm');
+  var btn = document.getElementById('musicBtn');
+  if(!audio || !btn) return;
+  var on = false;
+  audio.volume = 0.42;
+
+  function start(){
+    var p = audio.play();
+    if(p && p.catch) p.catch(function(){});
+    btn.classList.add('playing');
+    on = true;
+  }
+  function pause(){
+    audio.pause();
+    btn.classList.remove('playing');
+    on = false;
+  }
+  btn.addEventListener('click', function(e){
+    e.stopPropagation();
+    if(audio.paused) start(); else pause();
+  });
+  start();
+  document.addEventListener('click', function once(){
+    if(audio.paused) start();
+    document.removeEventListener('click', once);
+  }, { passive: true });
+})();
+
+/* ========== 6. 金色光尘 ========== */
+(function(){
+  var c = document.getElementById('dust');
+  if(!c) return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var ctx = c.getContext('2d'), W = 0, H = 0, dots = [], raf = null;
+
+  function resize(){
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    c.width = W * dpr; c.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var n = Math.min(56, Math.round(W / 24));
+    dots = [];
+    for(var i = 0; i < n; i++){
+      dots.push({
+        x: Math.random() * W, y: Math.random() * H,
+        r: Math.random() * 1.5 + 0.4,
+        vy: -(Math.random() * 0.22 + 0.05),
+        vx: (Math.random() - 0.5) * 0.1,
+        a: Math.random() * 0.42 + 0.12,
+        p: Math.random() * Math.PI * 2
+      });
+    }
+  }
+
+  function loop(){
+    ctx.clearRect(0, 0, W, H);
+    for(var i = 0; i < dots.length; i++){
+      var d = dots[i];
+      d.p += 0.01;
+      d.y += d.vy;
+      d.x += d.vx + Math.sin(d.p) * 0.22;
+      if(d.y < -8){ d.y = H + 8; d.x = Math.random() * W; }
+      var g = ctx.createRadialGradient(d.x, d.y, 0, d.x, d.y, d.r * 5);
+      g.addColorStop(0, 'rgba(255,212,148,' + d.a + ')');
+      g.addColorStop(1, 'rgba(255,212,148,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, d.r * 5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    raf = requestAnimationFrame(loop);
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+  loop();
+  document.addEventListener('visibilitychange', function(){
+    if(document.hidden){ cancelAnimationFrame(raf); }
+    else { cancelAnimationFrame(raf); loop(); }
+  });
+})();
+
+/* ========== 7. 二维码就位检测 ========== */
+(function(){
+  var img = document.getElementById('qrImg');
+  var ph = document.getElementById('qrPh');
+  if(!img) return;
+  img.addEventListener('load', function(){
+    img.classList.add('ready');
+    if(ph) ph.style.display = 'none';
+  });
+  img.addEventListener('error', function(){
+    img.style.display = 'none';
+  });
+})();
+
+/* ========== 8. 锚点平滑滚动 ========== */
+(function(){
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var t = document.querySelector(a.getAttribute('href'));
+      if(!t) return;
+      e.preventDefault();
+      t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+})();
+</script>
+</body>
+</html>
