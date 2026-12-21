@@ -201,48 +201,6 @@
   .card.wide .card-media{flex:0 0 46%;aspect-ratio:auto;height:auto}
   .card.wide .card-body{padding:28px 30px;justify-content:center}
 
-  /* ================= 折扣 ================= */
-  .discount{background:var(--night);color:#f2e8d7;overflow:hidden}
-  .discount .sec-no{color:var(--gold-l)}
-  .discount .sec-desc{color:rgba(242,232,215,.66)}
-  .live{
-    display:inline-flex;align-items:center;gap:9px;
-    margin-top:20px;padding:8px 16px;
-    border:1px solid rgba(230,196,137,.3);
-    border-radius:100px;
-    font-size:12.5px;letter-spacing:.08em;
-    color:#f6e9ce;
-    background:rgba(230,196,137,.07);
-  }
-  .live .pulse{width:7px;height:7px;border-radius:50%;background:#e0503c;box-shadow:0 0 0 0 rgba(224,80,60,.7);animation:pulse 2s infinite}
-  @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(224,80,60,0)}100%{box-shadow:0 0 0 0 rgba(224,80,60,0)}}
-  .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
-  .tier{
-    position:relative;
-    padding:30px 24px 28px;
-    border:1px solid rgba(242,232,215,.16);
-    background:linear-gradient(170deg,rgba(242,232,215,.06),rgba(242,232,215,.015));
-    transition:.5s;
-  }
-  .tier.active{
-    border-color:rgba(224,80,60,.75);
-    background:linear-gradient(170deg,rgba(224,80,60,.18),rgba(224,80,60,.04));
-    box-shadow:0 0 0 1px rgba(224,80,60,.25),0 24px 50px -30px rgba(224,80,60,.8);
-  }
-  .tier-time{font-size:12px;letter-spacing:.16em;color:rgba(242,232,215,.55)}
-  .tier-num{font-family:var(--serif);font-weight:900;font-size:clamp(40px,9vw,58px);line-height:1.1;margin:10px 0 4px;color:#fff}
-  .tier-num span{font-size:.36em;font-weight:600;letter-spacing:.06em;margin-left:4px}
-  .tier-name{font-family:var(--serif);font-size:16px;letter-spacing:.14em;color:#f6e9ce}
-  .tier-note{margin-top:14px;font-size:12.5px;color:rgba(242,232,215,.55);line-height:1.8}
-  .tier-flag{
-    position:absolute;top:-11px;right:14px;
-    font-size:10.5px;letter-spacing:.14em;
-    padding:3px 9px;background:var(--red-l);color:#fff;
-    opacity:0;transform:translateY(4px);transition:.4s;
-  }
-  .tier.active .tier-flag{opacity:1;transform:none}
-  .fine{margin-top:26px;font-size:12px;color:rgba(242,232,215,.42);letter-spacing:.05em;line-height:1.9}
-
   /* ================= 数九 ================= */
   .jiujiu{background:var(--cream-2)}
   .jiujiu-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:44px;align-items:center}
@@ -272,7 +230,7 @@
   .f-sep{width:36px;height:1px;background:rgba(230,196,137,.35);margin:22px auto}
   .f-fine{font-size:11px;color:rgba(242,232,215,.3);letter-spacing:.06em;line-height:1.9}
 
-  /* ================= 音乐按钮 / 门店 ================= */
+  /* ================= 音乐按钮 ================= */
   .music{
     position:fixed;top:16px;right:16px;z-index:60;
     width:42px;height:42px;border-radius:50%;
@@ -289,25 +247,7 @@
 
   #dust{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 
-  .store{background:var(--cream)}
-  .store-card{
-    display:grid;grid-template-columns:1.4fr .75fr;gap:34px;align-items:center;
-    border:1px solid var(--line);background:#fffdf8;padding:34px;
-  }
-  .store h3{font-family:var(--serif);font-size:22px;letter-spacing:.08em;margin-bottom:18px}
-  .store dl{display:grid;grid-template-columns:auto 1fr;gap:11px 18px;font-size:14px;line-height:1.85}
-  .store dt{color:#9a8a76;letter-spacing:.1em;white-space:nowrap}
-  .store dd{color:var(--ink-soft)}
-  .qr{text-align:center}
-  .qr img{width:148px;height:148px;margin:0 auto 10px;border:6px solid #fff;box-shadow:0 12px 28px -18px rgba(0,0,0,.55);display:block}
-  .qr img.ready{display:block}
-  .qr .qr-ph{width:148px;height:148px;margin:0 auto 10px;border:1px dashed rgba(27,22,19,.2);
-    display:none;align-items:center;justify-content:center;font-size:11.5px;color:#a3947f;letter-spacing:.1em}
-  .qr .qr-ph.show{display:flex}
-  .qr span{font-size:11.5px;letter-spacing:.14em;color:#8a7a68}
-
   @media (max-width:720px){
-    .store-card{grid-template-columns:1fr;gap:24px;padding:24px}
     .sec{padding:64px 0}
     .wrap{padding:0 18px}
     .three-grid{grid-template-columns:1fr;gap:1px}
@@ -316,11 +256,6 @@
     .card.wide{grid-column:span 1;flex-direction:column}
     .card.wide .card-media{flex:none;aspect-ratio:4/3}
     .card.wide .card-body{padding:22px}
-    .tiers{grid-template-columns:1fr;gap:12px}
-    .tier{display:flex;align-items:center;gap:18px;padding:22px 20px}
-    .tier-body{flex:1}
-    .tier-num{margin:0;font-size:40px}
-    .tier-note{margin-top:6px}
     .jiujiu-grid{grid-template-columns:1fr;gap:30px}
     .steps{grid-template-columns:1fr}
     .hero{padding-top:96px}
