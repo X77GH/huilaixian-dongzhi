@@ -359,7 +359,7 @@
     <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
   </a>
 
-  <div class="hero-foot">今日现包 · 现煮 · 售完即止</div>
+  <div class="hero-foot">今日现杀 · 现切 · 售完即止</div>
 </header>
 
 <main>
@@ -594,7 +594,7 @@
       <div class="step">
         <div class="n">01</div>
         <h4>到店自提</h4>
-        <p>现场看货、现场称重。水饺汤圆可代煮，装盒带走还热着。</p>
+        <p>现场看货、现场称重。切片、剁块、绞馅都现做，看着称，看着包。</p>
       </div>
       <div class="step">
         <div class="n">02</div>
@@ -708,17 +708,39 @@
 
 /* ========== 2. 滚动渐显 ========== */
 (function(){
-  var els = document.querySelectorAll('.reveal');
-  if(!('IntersectionObserver' in window)){
-    els.forEach(function(el){ el.classList.add('in'); });
-    return;
-  }
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+  var els = [].slice.call(document.querySelectorAll('.reveal'));
+
+  function check(){
+    var vh = window.innerHeight || 800;
+    els = els.filter(function(el){
+      var r = el.getBoundingClientRect();
+      if(r.top < vh - 40 && r.bottom > -40){
+        el.classList.add('in');
+        return false;
+      }
+      return true;
     });
-  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-  els.forEach(function(el){ io.observe(el); });
+  }
+
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(function(el){ io.observe(el); });
+  }
+
+  var t = null;
+  function onScroll(){
+    if(t) return;
+    t = setTimeout(function(){ t = null; check(); }, 120);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  window.addEventListener('load', check);
+  setInterval(check, 1200);
+  check();
 })();
 
 /* ========== 3. 分时折扣（实时高亮） ========== */
