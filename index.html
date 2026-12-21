@@ -299,10 +299,11 @@
   .store dt{color:#9a8a76;letter-spacing:.1em;white-space:nowrap}
   .store dd{color:var(--ink-soft)}
   .qr{text-align:center}
-  .qr img{width:148px;height:148px;margin:0 auto 10px;border:6px solid #fff;box-shadow:0 12px 28px -18px rgba(0,0,0,.55);display:none}
+  .qr img{width:148px;height:148px;margin:0 auto 10px;border:6px solid #fff;box-shadow:0 12px 28px -18px rgba(0,0,0,.55);display:block}
   .qr img.ready{display:block}
   .qr .qr-ph{width:148px;height:148px;margin:0 auto 10px;border:1px dashed rgba(27,22,19,.2);
-    display:flex;align-items:center;justify-content:center;font-size:11.5px;color:#a3947f;letter-spacing:.1em}
+    display:none;align-items:center;justify-content:center;font-size:11.5px;color:#a3947f;letter-spacing:.1em}
+  .qr .qr-ph.show{display:flex}
   .qr span{font-size:11.5px;letter-spacing:.14em;color:#8a7a68}
 
   @media (max-width:720px){
@@ -916,10 +917,12 @@
 
   function ready(){
     img.classList.add('ready');
-    if(ph) ph.style.display = 'none';
+    img.style.display = 'block';
+    if(ph) ph.classList.remove('show');
   }
   function failed(){
     img.style.display = 'none';
+    if(ph){ ph.classList.add('show'); ph.textContent = '二维码加载中…'; }
   }
 
   img.addEventListener('load', ready);
