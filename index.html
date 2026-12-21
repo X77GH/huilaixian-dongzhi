@@ -618,14 +618,14 @@
     <div class="sec-head reveal">
       <div class="sec-no">六 · 门店信息</div>
       <h2 class="sec-title">到店取，或者群里喊一声</h2>
-      <p class="sec-desc">冬至当天货走得快，整扇羊排、猪肚鸡、现包水饺建议提前留。</p>
+      <p class="sec-desc">冬至当天货走得快，整扇羊排、猪肚鸡、整只土鸡光鹅建议提前留。</p>
     </div>
     <div class="store-card reveal">
       <div>
         <h3>汇来鲜 · 综合生鲜</h3>
         <dl>
           <dt>门　店</dt><dd>佛山 · 汇来鲜综合生鲜（群内发定位，导航直达）</dd>
-          <dt>预　订</dt><dd>门店微信群 @老板，整扇羊排、猪肚鸡、现包水饺可预留</dd>
+          <dt>预　订</dt><dd>门店微信群 @老板，整扇羊排、猪肚鸡、整只土鸡光鹅可预留</dd>
           <dt>营　业</dt><dd>每日营业 · 售完即止（晚市 5 折清货）</dd>
           <dt>配　送</dt><dd>附近可免费送货上门，群内接龙下单</dd>
         </dl>
@@ -913,13 +913,30 @@
   var img = document.getElementById('qrImg');
   var ph = document.getElementById('qrPh');
   if(!img) return;
-  img.addEventListener('load', function(){
+
+  function ready(){
     img.classList.add('ready');
     if(ph) ph.style.display = 'none';
-  });
-  img.addEventListener('error', function(){
+  }
+  function failed(){
     img.style.display = 'none';
-  });
+  }
+
+  img.addEventListener('load', ready);
+  img.addEventListener('error', failed);
+
+  /* 图片可能已从缓存加载完成，load 事件早于监听注册 */
+  function probe(){
+    if(img.complete){
+      if(img.naturalWidth > 0){ ready(); } else { failed(); }
+      return true;
+    }
+    return false;
+  }
+  if(!probe()){
+    setTimeout(probe, 800);
+    setTimeout(probe, 2500);
+  }
 })();
 
 /* ========== 8. 锚点平滑滚动 ========== */
